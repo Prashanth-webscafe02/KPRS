@@ -1,55 +1,66 @@
 'use client';
 
-// Site header: logo nameplate, primary navigation with a Products menu, contact CTA,
-// and a dedicated full-screen mobile menu. Colours follow the section underneath
-// (body[data-tone], set by the page's motion controller); see .hdr in globals.css.
-import { useCallback, useEffect, useRef, useState } from 'react';
+// Site header: logo, grouped primary navigation (Company, Products, Manufacturing,
+// Projects, plus Services), a contact CTA, and a full-screen mobile menu.
+// Desktop groups open on hover, focus or click; Escape and outside clicks close
+// them. The mobile menu traps focus, locks scroll (native and Lenis) and closes
+// on Escape and on navigation. Colours follow the section under the header
+// (body[data-tone], set by PageMotion) while the header is transparent.
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { company, nav, products } from '@/content/company';
+import { company, navGroups, navSingles } from '@/content/company';
+import { serviceDesk } from '@/content/projects';
 import { getLenis } from '@/lib/scrolling/lenis';
-// the KPRS mark from the official logo banner, white background removed
-// (colour-to-alpha) and trimmed to the artwork. Raster: the only official
-// source is 64px tall, too small to trace faithfully into an SVG.
 import logo from '@/assets/brand/kprs-logo-mark-clear.png';
-// same artwork with the blue KPRS lettering turned white, for the dark header
 import logoDark from '@/assets/brand/kprs-logo-mark-dark.png';
 
-const isActive = (path: string, href: string) => path === href || path.startsWith(href + '/');
+const within = (path: string, href: string) => path === href || path.startsWith(href + '/');
+const groupActive = (path: string, links: { href: string }[]) => links.some(l => within(path, l.href));
 
 export default function SiteHeader() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(false);            // mobile menu
-  const [drop, setDrop] = useState(false);            // desktop products menu
-  const [mobProducts, setMobProducts] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);  // desktop group
+  const [menu, setMenu] = useState(false);                 // mobile menu
+  const [mob, setMob] = useState<number | null>(null);     // mobile group
+  const nav = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
-  const dropWrap = useRef<HTMLLIElement>(null);
 
-  // Close everything on navigation (adjusting state during render, keyed on path).
-  const [lastPath, setLastPath] = useState(path);
-  if (path !== lastPath) {
-    setLastPath(path);
-    setMenu(false); setDrop(false); setMobProducts(false);
-  }
+  // close everything on navigation (state adjusted during render, keyed on path)
+  const [last, setLast] = useState(path);
+  if (path !== last) { setLast(path); setOpen(null); setMenu(false); setMob(null); }
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, [path]);
 
-  // Mobile menu: lock background scroll (native and Lenis), trap focus, Escape closes.
+  // desktop: Escape and outside pointer close the open group
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const btn = nav.current?.querySelectorAll<HTMLButtonElement>('.hdr__trigger')[open];
+      setOpen(null); btn?.focus();
+    };
+    const onDown = (e: PointerEvent) => { if (!nav.current?.contains(e.target as Node)) setOpen(null); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [open]);
+
+  // mobile: lock scroll, trap focus, Escape closes
   useEffect(() => {
     if (!menu) return;
     const root = document.documentElement;
     root.classList.add('menu-open');
     getLenis()?.stop();
-    const first = panel.current?.querySelector<HTMLElement>('a, button');
-    first?.focus();
+    panel.current?.querySelector<HTMLElement>('a, button')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setMenu(false); burger.current?.focus(); return; }
       if (e.key !== 'Tab' || !panel.current) return;
@@ -60,114 +71,101 @@ export default function SiteHeader() {
       else if (!e.shiftKey && i === all.length - 1) { e.preventDefault(); all[0].focus(); }
     };
     document.addEventListener('keydown', onKey);
-    return () => {
-      root.classList.remove('menu-open');
-      getLenis()?.start();
-      document.removeEventListener('keydown', onKey);
-    };
+    return () => { root.classList.remove('menu-open'); getLenis()?.start(); document.removeEventListener('keydown', onKey); };
   }, [menu]);
 
-  // Desktop products menu: Escape and outside click close it.
-  useEffect(() => {
-    if (!drop) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setDrop(false); dropWrap.current?.querySelector('button')?.focus(); }
-    };
-    const onDown = (e: PointerEvent) => { if (!dropWrap.current?.contains(e.target as Node)) setDrop(false); };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onDown);
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
-  }, [drop]);
-
-  const onDropLeave = useCallback((e: React.FocusEvent) => {
-    if (!dropWrap.current?.contains(e.relatedTarget as Node)) setDrop(false);
-  }, []);
+  const onGroupBlur = (e: React.FocusEvent<HTMLLIElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(null);
+  };
 
   return (
-    <header className="hdr" data-scrolled={scrolled || undefined} data-menu={menu || undefined}>
-      <Link href="/" className="hdr__logo" aria-label="KPRS Transformers — home">
-        <Image src={logo} alt="" priority unoptimized width={136} height={40} className="hdr__logo-light" />
-        <Image src={logoDark} alt="" priority unoptimized width={136} height={40} className="hdr__logo-dark" />
-      </Link>
+    <header className="hdr" data-scrolled={scrolled || undefined} data-menu={menu || undefined} data-open={open !== null || undefined}>
+      <div className="hdr__bar">
+        <Link href="/" className="hdr__logo" aria-label="KPRS Transformers, home">
+          <Image src={logo} alt="" preload unoptimized width={150} height={44} className="hdr__logo-light" />
+          <Image src={logoDark} alt="" unoptimized width={150} height={44} className="hdr__logo-dark" />
+        </Link>
 
-      <nav className="hdr__nav" aria-label="Primary">
-        <ul>
-          <li>
-            <Link href="/" aria-current={path === '/' ? 'page' : undefined} data-active={path === '/' || undefined}>Home</Link>
-          </li>
-          {nav.map(item => item.href === '/products' ? (
-            <li key={item.href} className="hdr__drop" ref={dropWrap} data-open={drop || undefined}
-              onMouseEnter={() => setDrop(true)} onMouseLeave={() => setDrop(false)} onBlur={onDropLeave}>
-              <Link href="/products" aria-current={path === '/products' ? 'page' : undefined}
-                data-active={isActive(path, '/products') || undefined}>Products</Link>
-              <button type="button" className="hdr__caret" aria-expanded={drop} aria-controls="hdr-products"
-                aria-label="Show product categories" onClick={e => setDrop(d => (e.detail === 0 ? !d : true))}>
-                <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
-              </button>
-              <div className="hdr__menu" id="hdr-products">
-                <ul>
-                  {products.map(p => (
-                    <li key={p.slug}>
-                      <Link href={`/products/${p.slug}`} aria-current={path === `/products/${p.slug}` ? 'page' : undefined}>
-                        <span className="hdr__menu-no">{p.index}</span>
-                        <span className="hdr__menu-name">{p.name}</span>
-                        <span className="hdr__menu-spec">{p.headline[0][1]}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/products" className="hdr__menu-all">All products and services →</Link>
-              </div>
-            </li>
-          ) : (
-            <li key={item.href}>
-              <Link href={item.href} aria-current={path === item.href ? 'page' : undefined}
-                data-active={isActive(path, item.href) || undefined}>{item.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <Link href="/contact" className="hdr__cta" aria-current={path === '/contact' ? 'page' : undefined}>Contact us</Link>
-
-      <button ref={burger} type="button" className="hdr__burger" aria-expanded={menu} aria-controls="mobile-menu"
-        onClick={() => setMenu(m => !m)}>
-        <span className="sr-only">{menu ? 'Close menu' : 'Open menu'}</span>
-        <i aria-hidden="true"></i><i aria-hidden="true"></i>
-      </button>
-
-      <div className="mnav" id="mobile-menu" ref={panel} hidden={!menu} aria-label="Site menu" role="dialog" aria-modal="true">
-        <ul className="mnav__list">
-          <li style={{ '--i': 0 } as React.CSSProperties}><Link href="/" aria-current={path === '/' ? 'page' : undefined} data-active={path === '/' || undefined}>Home</Link></li>
-          {nav.map((item, n) => item.href === '/products' ? (
-            <li key={item.href} style={{ '--i': n + 1 } as React.CSSProperties} className="mnav__group" data-open={mobProducts || undefined}>
-              <div className="mnav__row">
-                <Link href="/products" aria-current={path === '/products' ? 'page' : undefined} data-active={isActive(path, '/products') || undefined}>Products</Link>
-                <button type="button" aria-expanded={mobProducts} aria-controls="mnav-products" onClick={() => setMobProducts(v => !v)}>
-                  <span className="sr-only">{mobProducts ? 'Hide' : 'Show'} product categories</span>
-                  <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7 1v12" /></svg>
+        <nav className="hdr__nav" aria-label="Primary" ref={nav}>
+          <ul className="hdr__list">
+            {navGroups.map((g, i) => (
+              <li key={g.label} className="hdr__group" data-open={open === i || undefined}
+                onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)} onBlur={onGroupBlur}>
+                <button type="button" className="hdr__trigger" aria-expanded={open === i} aria-controls={`hdr-g${i}`}
+                  data-active={groupActive(path, g.links) || undefined}
+                  onClick={e => setOpen(o => (o === i && e.detail === 0 ? null : i))}>
+                  {g.label}
+                  <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
                 </button>
-              </div>
-              <ul id="mnav-products" className="mnav__sub" hidden={!mobProducts}>
-                {products.map(p => (
-                  <li key={p.slug}>
-                    <Link href={`/products/${p.slug}`} aria-current={path === `/products/${p.slug}` ? 'page' : undefined}>
-                      <span>{p.index}</span>{p.name}
-                    </Link>
-                  </li>
+                <div className="hdr__panel" id={`hdr-g${i}`} data-cols={g.links.length > 6 ? 2 : 1}>
+                  <ul>
+                    {g.links.map(l => (
+                      <li key={l.href}>
+                        <Link href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+                          <span className="hdr__pl">{l.label}</span>
+                          {l.note && <span className="hdr__pn">{l.note}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {g.label === 'Products' && (
+                    <Link href="/products" className="hdr__all">All products <span aria-hidden="true">→</span></Link>
+                  )}
+                </div>
+              </li>
+            ))}
+            {navSingles.map(l => (
+              <li key={l.href}>
+                <Link href={l.href} className="hdr__link" aria-current={path === l.href ? 'page' : undefined}
+                  data-active={within(path, l.href) || undefined}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <Link href="/contact" className="hdr__cta" aria-current={path === '/contact' ? 'page' : undefined}>
+          Contact <span aria-hidden="true">→</span>
+        </Link>
+
+        <button ref={burger} type="button" className="hdr__burger" aria-expanded={menu} aria-controls="mobile-menu"
+          onClick={() => setMenu(v => !v)}>
+          <span className="sr-only">{menu ? 'Close menu' : 'Open menu'}</span>
+          <i aria-hidden="true" /><i aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="mnav" id="mobile-menu" ref={panel} hidden={!menu} role="dialog" aria-modal="true" aria-label="Site menu">
+        <ul className="mnav__list">
+          <li style={{ '--i': 0 } as React.CSSProperties}>
+            <Link href="/" className="mnav__top" aria-current={path === '/' ? 'page' : undefined}>Home</Link>
+          </li>
+          {navGroups.map((g, i) => (
+            <li key={g.label} style={{ '--i': i + 1 } as React.CSSProperties} data-open={mob === i || undefined}>
+              <button type="button" className="mnav__top" aria-expanded={mob === i} aria-controls={`mnav-g${i}`}
+                onClick={() => setMob(v => (v === i ? null : i))}>
+                {g.label}
+                <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M7 1v12" /></svg>
+              </button>
+              <ul className="mnav__sub" id={`mnav-g${i}`} hidden={mob !== i}>
+                {g.links.map(l => (
+                  <li key={l.href}><Link href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</Link></li>
                 ))}
               </ul>
             </li>
-          ) : (
-            <li key={item.href} style={{ '--i': n + 1 } as React.CSSProperties}>
-              <Link href={item.href} aria-current={path === item.href ? 'page' : undefined} data-active={isActive(path, item.href) || undefined}>{item.label}</Link>
+          ))}
+          {navSingles.map((l, n) => (
+            <li key={l.href} style={{ '--i': navGroups.length + 1 + n } as React.CSSProperties}>
+              <Link href={l.href} className="mnav__top" aria-current={path === l.href ? 'page' : undefined}>{l.label}</Link>
             </li>
           ))}
+          <li style={{ '--i': navGroups.length + 2 } as React.CSSProperties}>
+            <Link href="/contact" className="mnav__top" aria-current={path === '/contact' ? 'page' : undefined}>Contact</Link>
+          </li>
         </ul>
         <div className="mnav__foot">
-          <Link href="/contact" className="btn btn--accent">Send an enquiry</Link>
-          <a href={company.phones[0].href} className="mnav__line">{company.phones[0].label}</a>
-          <a href={`mailto:${company.email}`} className="mnav__line">{company.email}</a>
+          <a href={company.phones[1].href}>Sales {company.phones[1].label}</a>
+          <a href={serviceDesk.phones[0].href}>Service {serviceDesk.phones[0].label}</a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
       </div>
     </header>

@@ -28,20 +28,8 @@ import dry from '@/assets/kprs/product-dry-cut.png';
 import dryOg from '@/assets/kprs/product-dry-plate.jpg';
 import furnace from '@/assets/kprs/product-furnace-cut.png';
 import furnaceOg from '@/assets/kprs/product-furnace-plate.jpg';
-import pCca from '@/assets/kprs/process-cca-plate.jpg';
-import pCcaHv from '@/assets/kprs/process-cca-hv.jpg';
-import pCcaLv from '@/assets/kprs/process-cca-lv.jpg';
-import pDrying from '@/assets/kprs/process-drying.jpg';
-import pFinal1 from '@/assets/kprs/process-final-1.jpg';
-import pFinal2 from '@/assets/kprs/process-final-2-trim.jpg';
-import pOven1 from '@/assets/kprs/process-oven-1.jpg';
-import pOven2 from '@/assets/kprs/process-oven-2.jpg';
-import pPaint from '@/assets/kprs/process-painting.jpg';
-import pTest1 from '@/assets/kprs/process-testing-1.jpg';
-import pTest2 from '@/assets/kprs/process-testing-2.jpg';
-import pWinding from '@/assets/kprs/process-winding.jpg';
-import pWindings from '@/assets/kprs/process-windings.jpg';
 import aboutPhoto from '@/assets/kprs/about.jpg';
+import * as m from './media';
 
 // studio: process photo shot on studio white; shown whole on a studio-white stage
 export interface Photo { src: StaticImageData; alt: string; studio?: boolean; og?: StaticImageData }
@@ -196,40 +184,35 @@ export const products: Product[] = [
     model: { parts: POWER_MODEL_PARTS },
   },
   {
-    slug: 'distribution-transformers',
-    name: 'Distribution transformers',
-    short: 'Distribution',
+    slug: 'furnace-duty-transformers',
+    name: 'Furnace duty transformers',
+    short: 'Furnace duty',
     index: '02',
-    photo: { src: distribution, og: distributionOg, alt: 'KPRS oil-filled distribution transformer with conservator and radiators' },
-    lede: 'The last step down: power delivered to industries, buildings and consumers.',
+    photo: { src: furnace, og: furnaceOg, alt: 'KPRS furnace-duty transformer with conservator and rotary off-load tap switch' },
+    lede: 'High currents for melting metal, and a design that takes repeated short circuits.',
     body: [
-      'Distribution transformers carry power to consumers through a ring main or similar network. KPRS builds them in oil-filled construction.',
-      'Customers choose aluminium or copper conductor for the active part. The choice is usually set by the local distribution authority, which also limits the capacity.',
-      'KPRS distribution transformers are BIS licensed, and star-rated energy-efficient units are built to the levels recommended by BEE under IS 1180.',
+      'Furnace transformers develop the high currents that melt metal held in a crucible. They see heavy short circuits, intermittently, as molten metal is charged and discharged.',
+      'Their design is critical to the application. They are generally given protection between the primary and secondary windings against the surges that are frequent while the furnace is being charged.',
     ],
-    // CONFIRM upper rating (2 500 vs 3 150 kVA): only the verified lower bound is shown.
-    headline: [['Rating', 'from 25 kVA'], ['Primary', '11 / 22 / 33 kV'], ['Secondary', '433 V']],
+    headline: [['Rating', '63 – 2 500 kVA'], ['Cooling', 'Oil / forced oil'], ['Tap change', 'Off-load rotary']],
     specs: [
-      ['Rating', 'from 25 kVA'],
-      ['Primary voltage', '11 / 22 / 33 kV'],
-      ['Secondary voltage', '433 V, or other classes to order'],
-      ['Cooling', 'Oil cooled / air cooled'],
-      ['Tap changer', 'Off-load, 5, 7 or 9 positions; on-load, 9, 11 or 17 positions'],
-      ['Frequency', '50 / 60 Hz'],
-      ['Conductor', 'Aluminium or copper'],
-      ['Vector group', 'As per IS 1180 and IS 2026'],
+      ['Rating', '63 – 2 500 kVA, or customised'],
+      ['Voltage class', 'Suitable to application'],
+      ['Cooling', 'Oil cooled; forced-oil cooled'],
+      ['Tap changer', 'Off-load, rotary-type switches'],
+      ['Frequency', '50 Hz'],
+      ['Vector group', 'Suitable to application'],
     ],
-    applications: ['Industries and works', 'Multi-storey buildings', 'Utility distribution networks', 'Ring-main supply'],
+    applications: ['Metal-melting furnaces', 'Foundries', 'Applications with frequent load surges'],
     engineering: [
-      { title: 'Energy efficiency', body: 'Star-rated designs to the energy-efficiency levels of IS 1180, as recommended by the Bureau of Energy Efficiency.' },
-      { title: 'Conductor choice', body: 'Aluminium or copper windings, to the stipulation of the local distribution authority.' },
-      { title: 'Air drying', body: 'Distribution transformers below the 33 kV class are air-dried before tanking.' },
+      { title: 'Short-circuit duty', body: 'Built for heavy, intermittent short circuits during charging and discharging.' },
+      { title: 'Surge protection', body: 'Protection between primary and secondary windings for the surges that occur while charging.' },
+      { title: 'Built to the furnace', body: 'Ratings, voltages and vector group are set by the application.' },
     ],
-    note: 'Upper rating to be confirmed with KPRS for your requirement.',
   },
   {
     slug: 'dry-type-transformers',
-    name: 'Dry-type transformers',
+    name: 'Dry type transformers',
     short: 'Dry-type',
     index: '03',
     photo: { src: dry, og: dryOg, alt: 'KPRS dry-type transformer in a ventilated enclosure' },
@@ -258,31 +241,36 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: 'furnace-duty-transformers',
-    name: 'Furnace-duty transformers',
-    short: 'Furnace duty',
+    slug: 'distribution-transformers',
+    name: 'Distribution transformers',
+    short: 'Distribution',
     index: '04',
-    photo: { src: furnace, og: furnaceOg, alt: 'KPRS furnace-duty transformer with conservator and rotary off-load tap switch' },
-    lede: 'High currents for melting metal, and a design that takes repeated short circuits.',
+    photo: { src: distribution, og: distributionOg, alt: 'KPRS oil-filled distribution transformer with conservator and radiators' },
+    lede: 'The last step down: power delivered to industries, buildings and consumers.',
     body: [
-      'Furnace transformers develop the high currents that melt metal held in a crucible. They see heavy short circuits, intermittently, as molten metal is charged and discharged.',
-      'Their design is critical to the application. They are generally given protection between the primary and secondary windings against the surges that are frequent while the furnace is being charged.',
+      'Distribution transformers carry power to consumers through a ring main or similar network. KPRS builds them in oil-filled construction.',
+      'Customers choose aluminium or copper conductor for the active part. The choice is usually set by the local distribution authority, which also limits the capacity.',
+      'KPRS distribution transformers are BIS licensed, and star-rated energy-efficient units are built to the levels recommended by BEE under IS 1180.',
     ],
-    headline: [['Rating', '63 – 2 500 kVA'], ['Cooling', 'Oil / forced oil'], ['Tap change', 'Off-load rotary']],
+    // CONFIRM upper rating (2 500 vs 3 150 kVA): only the verified lower bound is shown.
+    headline: [['Rating', 'from 25 kVA'], ['Primary', '11 / 22 / 33 kV'], ['Secondary', '433 V']],
     specs: [
-      ['Rating', '63 – 2 500 kVA, or customised'],
-      ['Voltage class', 'Suitable to application'],
-      ['Cooling', 'Oil cooled; forced-oil cooled'],
-      ['Tap changer', 'Off-load, rotary-type switches'],
-      ['Frequency', '50 Hz'],
-      ['Vector group', 'Suitable to application'],
+      ['Rating', 'from 25 kVA'],
+      ['Primary voltage', '11 / 22 / 33 kV'],
+      ['Secondary voltage', '433 V, or other classes to order'],
+      ['Cooling', 'Oil cooled / air cooled'],
+      ['Tap changer', 'Off-load, 5, 7 or 9 positions; on-load, 9, 11 or 17 positions'],
+      ['Frequency', '50 / 60 Hz'],
+      ['Conductor', 'Aluminium or copper'],
+      ['Vector group', 'As per IS 1180 and IS 2026'],
     ],
-    applications: ['Metal-melting furnaces', 'Foundries', 'Applications with frequent load surges'],
+    applications: ['Industries and works', 'Multi-storey buildings', 'Utility distribution networks', 'Ring-main supply'],
     engineering: [
-      { title: 'Short-circuit duty', body: 'Built for heavy, intermittent short circuits during charging and discharging.' },
-      { title: 'Surge protection', body: 'Protection between primary and secondary windings for the surges that occur while charging.' },
-      { title: 'Built to the furnace', body: 'Ratings, voltages and vector group are set by the application.' },
+      { title: 'Energy efficiency', body: 'Star-rated designs to the energy-efficiency levels of IS 1180, as recommended by the Bureau of Energy Efficiency.' },
+      { title: 'Conductor choice', body: 'Aluminium or copper windings, to the stipulation of the local distribution authority.' },
+      { title: 'Air drying', body: 'Distribution transformers below the 33 kV class are air-dried before tanking.' },
     ],
+    note: 'Upper rating to be confirmed with KPRS for your requirement.',
   },
 ];
 
@@ -302,89 +290,147 @@ export const services = {
 };
 
 /* ---------------------------------------------------------- manufacturing */
+// Eight stages, named as on https://kprs.in/process.php. Every photograph is a
+// genuine KPRS shop-floor or studio photograph from the official site.
 
-export interface ProcessStep { no: string; title: string; summary: string; body: string[]; photos: Photo[] }
+export interface ProcessStep {
+  no: string; slug: string; title: string; summary: string; body: string[];
+  points: string[]; cover: Photo; photos: Photo[];
+}
 
 export const process: ProcessStep[] = [
   {
-    no: '01', title: 'Core assembly',
-    summary: 'The frame everything else is built on.',
+    no: '01', slug: 'core-assembly', title: 'Core assembly',
+    summary: 'The main assembly frame: core, clamping structure, feet and the supports for tap and line terminals.',
     body: [
-      'The core is built from cold-rolled grain-oriented silicon steel, in the thickness and grade that sets the loss per kilogram when the transformer is energised. Rising power tariffs make that choice central to an economical design.',
-      'Laminations are mitred and assembled in a step-lap formation with minimal joint gaps. A clamping frame of standard IS angles, channels or plate, held by vertical and horizontal tie rods, carries the core, the feet and the supports for the tap and line terminals.',
+      'The core is built from cold-rolled grain-oriented silicon steel sheets, available in various thicknesses and grades. The grade defines the loss per kilogram while the transformer is energised; rising power tariffs have made economical, optimum-loss design central to every order.',
+      'The core is mitred and assembled in a step-lap formation, with minimum gap at the mitred joints.',
+      'The clamping structure is a fabricated steel frame of standard IS angles, channels or plate, held vertically and horizontally by tie rods. The vertical tie rods also exert force on the coils during clamping, to counter the stresses generated in operation. The transformer rests on its feet, and the clamping structure carries the framework that routes the tap and line terminals.',
     ],
-    photos: [],
-  },
-  {
-    no: '02', title: 'Winding',
-    summary: 'Primary and secondary windings, in copper or aluminium.',
-    body: [
-      'Windings are made from high-conductivity electrical-grade copper or aluminium, drawn to round or rectangular section. Conductor and insulation are chosen for the voltage class, current, cooling and clearances.',
-      'Coils are wound as helical or spiral, multi-turn bobbin, single-coil multi-turn, or continuous and split disc windings, and transposed to keep eddy-current loss low. Cooling ducts keep the oil flowing freely past every surface.',
-    ],
+    points: ['CRGO silicon-steel laminations', 'Mitred, step-lap joints', 'IS-section clamping frame with tie rods'],
+    cover: { src: m.coreFrame, alt: 'Three-limb transformer core in its red clamping frame', studio: true },
     photos: [
-      { src: pWinding, alt: 'Winding machines on the KPRS shop floor' },
-      { src: pWindings, alt: 'Horizontal winding machine with a coil in progress' },
+      { src: m.coreFrame, alt: 'Three-limb transformer core in its clamping frame', studio: true },
+      { src: m.coreAssembly, alt: 'Core and clamping structure with terminal supports', studio: true },
+      { src: m.coreStacking, alt: 'KPRS technicians stacking core laminations' },
     ],
   },
   {
-    no: '03', title: 'Core–coil assembly',
-    summary: 'The active part: windings fitted on the core.',
+    no: '02', slug: 'winding', title: 'Winding',
+    summary: 'Primary and secondary windings in electrical-grade, high-conductivity copper or aluminium.',
     body: [
-      'The core–coil assembly sets the insulation scheme, cooling, dynamic withstand and handling of the transformer. Major insulation withstands the high voltages and separates primary from secondary; minor insulation covers turns and joints.',
-      'Sudden loading and unloading produce buckling and bursting forces in the windings. Radial and axial supports, and firm axial clamping, keep those forces from causing damage.',
+      'The main components of a transformer are its primary and secondary windings, made from electrical-grade high-conductivity copper and aluminium. The conductor is drawn to various sizes in round and rectangular section; the choice of conductor and insulation covering depends on the voltage class, current, cooling and insulation clearances.',
+      'Coils are formed as helical or spiral windings, multi-turn bobbin type, single-coil multi-turn, or continuous and split disc windings. They are transposed during winding to keep eddy-current loss low.',
+      'Each winding is designed with cooling ducts, so that its surfaces are exposed to oil that flows freely without obstruction. The winding ends are left free and long for brazed end connections, and the windings are supported on insulated cylinders for handling and insulation.',
     ],
+    points: ['Helical, spiral, bobbin and disc windings', 'Transposed to limit eddy-current loss', 'Cooling ducts for free oil flow'],
+    cover: { src: m.windingBay, alt: 'HV and LV winding machines in the KPRS winding bay' },
     photos: [
-      { src: pCca, alt: 'Core–coil assembly with tap leads and on-load tap changer', studio: true },
-      { src: pCcaHv, alt: 'Core–coil assembly, HV side, with insulated leads' },
-      { src: pCcaLv, alt: 'Core–coil assembly, LV side' },
+      { src: m.windingBay, alt: 'Winding bay with HV and LV winding machines' },
+      { src: m.windingMachine, alt: 'Winding machine with a coil in progress' },
+      { src: m.windingPaper, alt: 'Insulating paper on a winding machine' },
+      { src: m.coilsPair, alt: 'Finished windings on their insulated cylinders' },
+      { src: m.coilDisc, alt: 'Disc winding with spacers forming the cooling ducts' },
     ],
   },
   {
-    no: '04', title: 'Drying',
-    summary: 'Moisture out of the paper and wood insulation.',
+    no: '03', slug: 'core-coil-assembly', title: 'Core coil assembly',
+    summary: 'The windings assembled on the core: the active part of the transformer.',
     body: [
-      'Much of a transformer’s insulation is paper- and wood-based, and it draws in moisture that weakens it at high voltage. Drying is carried out at stages that depend on rating and voltage class.',
-      'Distribution transformers below the 33 kV class are air-dried. Power transformers above 33 kV are dried under vacuum.',
+      'The core coil assembly (CCA) is the winding assembly on the core, the vital part of the transformer known as the active part. Its construction defines the insulation scheme, cooling, dynamic withstand capability and handling.',
+      'Major insulation withstands the high voltages and isolates the primary from the secondary winding; minor insulation covers turn insulation and joint protection. Both are equally important to successful operation.',
+      'Frequent loading and unloading create buckling and bursting forces in the windings. Sufficient radial and axial supports, and firm axial clamping, keep those stresses from damaging the windings. Insulated vertical and horizontal strips form the framework that routes the terminals, and the assembly is built to be lowered into its tank and lifted out again.',
     ],
+    points: ['Major and minor insulation', 'Radial and axial supports', 'Clamped for dynamic withstand'],
+    cover: { src: m.ccaHv, alt: 'Core coil assembly, HV side, with insulated tap leads and on-load tap changer' },
     photos: [
-      { src: pOven1, alt: 'Core–coil assembly at the door of the vacuum drying oven' },
-      { src: pOven2, alt: 'Vacuum drying oven in the KPRS works' },
+      { src: m.ccaHv, alt: 'Core coil assembly, HV side' },
+      { src: m.ccaLv, alt: 'Core coil assembly, LV side' },
+      { src: m.ccaLeadsTeam, alt: 'KPRS technicians routing the leads of a core coil assembly' },
+      { src: m.coilLift, alt: 'KPRS technicians lowering a winding onto the core' },
+      { src: m.coilTeam, alt: 'Windings being assembled on the core in the KPRS works' },
+      { src: m.ccaOltc, alt: 'Three-phase core coil assembly with on-load tap changer' },
     ],
   },
   {
-    no: '05', title: 'Tank & final assembly',
-    summary: 'The active part goes into its tank.',
+    no: '04', slug: 'drying', title: 'Drying',
+    summary: 'Moisture driven out of the paper and wood insulation, by air or under vacuum.',
     body: [
-      'The tank is fabricated from mild steel of adequate thickness. It holds the active part with the right clearances for voltage and oil flow, and it must be leak-proof and withstand pressure.',
-      'The active part is lowered in and every internal clearance is checked. Terminations come out through porcelain or epoxy-cast bushings; valves for filling, filtration, sampling and draining are fitted, with a conservator for the oil’s expansion and protection devices such as the Buchholz relay as required.',
+      'Drying is a very important process in transformer manufacture. A significant part of a transformer’s insulation is paper and wood based, with a high affinity for moisture, which weakens its insulation properties and its resistance to high voltage and can cause flashover.',
+      'The transformer is dried at various stages depending on its rating and voltage class. Air drying is used for distribution transformers below the 33 kV class; vacuum drying is used for all power transformers of voltage class above 33 kV.',
     ],
+    points: ['Air drying below the 33 kV class', 'Vacuum drying above 33 kV', 'Staged by rating and voltage class'],
+    cover: { src: m.ovenDoor, alt: 'Vacuum drying oven in the KPRS works' },
     photos: [
-      { src: pFinal1, alt: 'Active part with insulated leads ready for tanking' },
-      { src: pFinal2, alt: 'Insulated winding on its former' },
-      { src: pDrying, alt: 'Three-limb core–coil assembly with clamping frame' },
+      { src: m.ovenCca, alt: 'Core coil assembly inside the vacuum drying oven' },
+      { src: m.ovenDoor, alt: 'Vacuum drying oven door on the shop floor' },
+      { src: m.ovenOpen, alt: 'Active parts in the open drying oven' },
+      { src: m.ovenLoaded, alt: 'Core coil assemblies loaded in the drying oven' },
+      { src: m.ovenTrolleys, alt: 'Remote-controlled electric trolleys that carry assemblies into the oven' },
     ],
   },
   {
-    no: '06', title: 'Testing & inspection',
-    summary: '100 % routine testing, and a report for every unit.',
+    no: '05', slug: 'tank-assembly', title: 'Tank assembly',
+    summary: 'A leak-proof mild-steel enclosure that holds the active part and provides for cooling.',
     body: [
-      'Every transformer is routine-tested to IS 2026 and IS 1180. Test reports and certificates for each KPRS transformer are made available to the customer.',
+      'The enclosure of a transformer is its tank: a fabricated structure of mild steel of adequate thickness, formed into a rectangular tank.',
+      'The tank has two main functions: to hold the core coil assembly with proper clearances for voltage and oil flow, and to provide for cooling, safety and maintenance. It must be leak-proof and withstand pressure.',
     ],
+    points: ['Mild steel of adequate thickness', 'Clearances for voltage and oil flow', 'Leak-proof, pressure-withstanding'],
+    cover: { src: m.prodDistribution2, alt: 'KPRS transformer tank with radiators and conservator', studio: true },
     photos: [
-      { src: pTest1, alt: 'Test control desk in the KPRS test area' },
-      { src: pTest2, alt: 'Winding conductor drum and machines on the shop floor' },
+      { src: m.prodDistribution2, alt: 'KPRS transformer tank with radiators and conservator', studio: true },
+      { src: m.tankCloseup, alt: 'Conservator and bushings on a KPRS transformer' },
+      { src: m.fabricationWelding, alt: 'Welder fabricating steel in the KPRS works' },
     ],
   },
   {
-    no: '07', title: 'Painting & dispatch',
-    summary: 'Primed, finished and sent.',
+    no: '06', slug: 'final-assembly', title: 'Final assembly',
+    summary: 'The active part goes into its tank, and every fitting and termination is brought out.',
     body: [
-      'Tanks are primer-coated, then given a finish coat — generally shade 631 admiralty grey to IS 5, or another colour named in the purchase order. Touch-up paint is supplied on request, and the transformer is dispatched on the agreed terms.',
+      'The core coil assembly is inserted into the tank and every internal clearance is checked; the assembly must stand freely inside the tank. The primary and secondary terminations are brought out through porcelain or epoxy-cast bushings, and tap-switch or OLTC connections are made to the insulated board on the tank.',
+      'Handling and jacking facilities are provided to lift the tank or jack it for fixing detachable rollers, and valves are fitted for oil filling, filtration, sampling and draining. Safety devices such as the Buchholz relay, pressure relief valve, temperature recording and control instruments, neutral current transformer, and protection and instrument transformers are available as customised features.',
+      'A conservator takes up the expansion and contraction of the oil over the operating cycle; with an OLTC, a separate conservator is also provided. Terminals are identified on the bushings.',
     ],
-    photos: [{ src: pPaint, alt: 'Transformer in the KPRS painting booth' }],
+    points: ['Clearances checked inside the tank', 'Porcelain or epoxy-cast bushings', 'Conservator and protection devices'],
+    cover: { src: m.tankFinal, alt: 'Active part with insulated leads ready for tanking' },
+    photos: [
+      { src: m.tankFinal, alt: 'Active part with insulated leads ready for tanking' },
+      { src: m.ccaThreeLimb, alt: 'Three-limb core coil assembly with clamping frame', studio: true },
+      { src: m.powerAssembled, alt: 'Assembled KPRS power transformer with conservator and radiators' },
+    ],
+  },
+  {
+    no: '07', slug: 'testing-and-inspection', title: 'Testing & inspection',
+    summary: 'Every transformer routine-tested to IS 2026 and IS 1180, with a report for each unit.',
+    body: [
+      'All transformers manufactured are subjected to 100% routine testing as per IS 2026 and IS 1180. Test reports and certificates for each KPRS transformer are made available to the customer.',
+      'The test area is equipped with high-voltage test transformers of 70 kV and 170 kV, a motor-generator set for high-frequency testing, an intermediate transformer, ratio meter, megger, micro-ohm meter, power analyser and BDV tester.',
+    ],
+    points: ['100% routine testing', 'IS 2026 and IS 1180', 'Report and certificate with every unit'],
+    cover: { src: m.testDesk, alt: 'Test control desk in the KPRS test area' },
+    photos: [
+      { src: m.testDesk, alt: 'Test control desk in the KPRS test area' },
+      { src: m.coilStore, alt: 'Tap-changer racks and a finished winding on the shop floor' },
+    ],
+  },
+  {
+    no: '08', slug: 'painting-and-dispatch', title: 'Painting & dispatch',
+    summary: 'Primed, finished in shade 631 admiralty grey or the colour ordered, and dispatched.',
+    body: [
+      'All transformers are given a final coat of finish paint before delivery; the tank is first primer-coated. The finish is generally shade 631 admiralty grey as per IS 5, and another colour is applied if the customer specifies it in the purchase order. Extra paint for touch-up is given on request.',
+      'The transformer is dispatched to the customer’s destination as per the agreed terms.',
+    ],
+    points: ['Primer and finish coat', 'Shade 631 admiralty grey, IS 5', 'Dispatched on agreed terms'],
+    cover: { src: m.painting, alt: 'Transformer in the KPRS painting booth' },
+    photos: [
+      { src: m.painting, alt: 'Transformer in the KPRS painting booth' },
+      { src: m.prodDistribution1, alt: 'Finished KPRS transformer in admiralty grey', studio: true },
+    ],
   },
 ];
+
+export const stageBySlug = (slug: string) => process.find(s => s.slug === slug);
 
 /* --------------------------------------------------------- infrastructure */
 
@@ -401,10 +447,12 @@ export const infrastructure = {
     'Bench grinder', 'Insulation cutting machine', 'Painting booth',
   ],
   photos: [
-    { src: pWinding, alt: 'Winding bay with HV and LV winding machines' },
-    { src: pOven2, alt: 'Vacuum drying oven' },
-    { src: pPaint, alt: 'Painting booth' },
-    { src: pTest1, alt: 'Test control desk' },
+    { src: m.windingBay, alt: 'Winding bay with HV and LV winding machines' },
+    { src: m.ovenDoor, alt: 'Vacuum drying oven on the shop floor' },
+    { src: m.testDesk, alt: 'Test control desk' },
+    { src: m.painting, alt: 'Painting booth' },
+    { src: m.windingMachine, alt: 'Winding machine' },
+    { src: m.coilStore, alt: 'Tap-changer racks and a finished winding' },
   ] as Photo[],
 };
 
@@ -445,10 +493,50 @@ export const approvals = [
 
 /* ------------------------------------------------------------ navigation */
 
+export interface NavLink { href: string; label: string; note?: string }
+export interface NavGroup { label: string; href: string; links: NavLink[] }
+
+/** Primary navigation: four groups, plus Services and Contact. */
+export const navGroups: NavGroup[] = [
+  {
+    label: 'Company', href: '/about', links: [
+      { href: '/about', label: 'About company', note: 'Since 1992, Bangalore' },
+      { href: '/infrastructure', label: 'Infrastructure & facilities', note: 'Plant, machinery, test bay' },
+      { href: '/certifications', label: 'Certifications', note: 'BIS, ISO 9001, utility approvals' },
+      { href: '/standards', label: 'Standards & guidelines', note: 'IS 2026, IS 1180, BEE' },
+      { href: '/clients', label: 'Clients', note: 'Utilities, industry, buildings' },
+      { href: '/careers', label: 'Careers', note: 'Work with KPRS' },
+    ],
+  },
+  {
+    label: 'Products', href: '/products', links: [
+      { href: '/products/power-transformers', label: 'Power transformers', note: '5 – 50 MVA' },
+      { href: '/products/furnace-duty-transformers', label: 'Furnace duty transformers', note: '63 – 2 500 kVA' },
+      { href: '/products/dry-type-transformers', label: 'Dry type transformers', note: '63 – 2 000 kVA' },
+      { href: '/products/distribution-transformers', label: 'Distribution transformers', note: 'from 25 kVA' },
+    ],
+  },
+  {
+    label: 'Manufacturing', href: '/manufacturing', links: [
+      { href: '/manufacturing', label: 'Manufacturing process', note: 'All eight stages' },
+      ...process.map(s => ({ href: `/manufacturing/${s.slug}`, label: s.title, note: s.no })),
+    ],
+  },
+  {
+    label: 'Projects', href: '/installations', links: [
+      { href: '/installations', label: 'Installations', note: 'Transformers at site' },
+      { href: '/gallery', label: 'Gallery', note: 'Products, shop floor, events' },
+    ],
+  },
+];
+
+export const navSingles: NavLink[] = [{ href: '/services', label: 'Services' }];
+
+/** Kept for older imports. */
 export const nav = [
   { href: '/about', label: 'About' },
   { href: '/products', label: 'Products' },
   { href: '/manufacturing', label: 'Manufacturing' },
   { href: '/infrastructure', label: 'Infrastructure' },
-  { href: '/quality', label: 'Quality' },
+  { href: '/standards', label: 'Standards' },
 ] as const;

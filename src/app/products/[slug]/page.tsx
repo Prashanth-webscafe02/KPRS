@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import PageMotion from '@/components/site/PageMotion';
 import ProductModel from '@/components/site/ProductModel';
+import ViewerGrid from '@/components/site/ViewerGrid';
+import { Arrow, Crumbs, CtaBand, Lines } from '@/components/site/ui';
 import { productBySlug, products } from '@/content/company';
+import { productPhotos } from '@/content/projects';
 
 export const dynamicParams = false;
 
@@ -29,6 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = productBySlug(slug);
   if (!p) notFound();
   const related = products.filter(x => x.slug !== p.slug);
+  const photos = productPhotos[p.slug] ?? [];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -41,100 +44,117 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <main id="content" className="pg pg-product">
-      <section className="pd-hero" data-tone="paper">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <ol><li><Link href="/products">Products</Link></li><li aria-current="page">{p.name}</li></ol>
-        </nav>
-        <div className="pd-hero__grid">
-          <div className="pd-hero__text">
-            <p className="pd-hero__index" data-reveal>{p.index} <span>/ 04</span></p>
-            <h1 className="pd-hero__title" data-reveal>{p.name}</h1>
-            <p className="pd-hero__lede" data-reveal>{p.lede}</p>
-            <div className="pd-hero__actions" data-reveal>
-              <Link href={`/contact?product=${p.slug}`} className="btn btn--accent btn--lg">Request a quotation</Link>
-              <a href="#specifications" className="link-arrow">Specifications <span aria-hidden="true">↓</span></a>
+    <main id="content" className="pg">
+      <section className="pdh" data-tone="paper">
+        <div className="wrap pdh__grid">
+          <div className="pdh__text">
+            <Crumbs items={[{ href: '/products', label: 'Products' }, { label: p.name }]} />
+            <p className="eyebrow" data-hero>{p.index} / 0{products.length} · Product</p>
+            <h1 className="h1" data-hero="lines"><Lines lines={p.name.split(' ').length > 2 ? [p.name.split(' ').slice(0, -1).join(' '), p.name.split(' ').slice(-1)[0]] : [p.name]} /></h1>
+            <p className="lede" data-hero>{p.lede}</p>
+            <div className="actions" data-hero>
+              <Link href={`/contact?product=${p.slug}`} className="btn">Request a quotation <Arrow /></Link>
+              <a href="#specifications" className="link-arrow">Specifications <span className="arr" aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure className="pd-hero__photo product-cut" data-reveal="image">
-            <Image src={p.photo.src} alt={p.photo.alt} placeholder="blur" priority sizes="(max-width: 860px) 100vw, 46vw" />
+          <figure className="pdh__photo ph studio" data-hero="image">
+            <Image src={p.photo.src} alt={p.photo.alt} preload sizes="(max-width: 860px) 100vw, 50vw" />
           </figure>
         </div>
-        <dl className="pd-figs" data-reveal="stagger">
-          {p.headline.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
-      </section>
-
-      <section className="pd-intro" data-tone="paper">
-        <div className="pd-intro__body" data-reveal="stagger">
-          {p.body.map((b, i) => <p key={i}>{b}</p>)}
+        <div className="wrap">
+          <dl className="facts facts--3" data-hero>
+            {p.headline.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><span className="facts__n facts__n--sm">{v}</span></dd></div>)}
+          </dl>
         </div>
-        <aside className="pd-intro__apps" data-reveal>
-          <h2 className="pd-label">Applications</h2>
-          <ul>{p.applications.map(a => <li key={a}>{a}</li>)}</ul>
-        </aside>
       </section>
 
-      {p.model && <ProductModel name={p.name} parts={p.model.parts} photo={p.photo} />}
-
-      <section className="pd-specs" id="specifications" data-tone="dark" aria-labelledby="spec-h">
-        <div className="pd-specs__head">
-          <h2 id="spec-h" className="h2" data-reveal>Specifications</h2>
-          <p data-reveal>As published by KPRS. Final ratings are confirmed against your enquiry.</p>
+      <section className="sec" data-tone="paper">
+        <div className="wrap split">
+          <div className="split__aside">
+            <p className="eyebrow" data-reveal>Applications</p>
+            <ul className="stage__points stage__points--col" data-reveal="stagger">{p.applications.map(a => <li key={a}>{a}</li>)}</ul>
+          </div>
+          <div className="prose prose--lg" data-reveal="stagger">
+            {p.body.map((b, i) => <p key={i}>{b}</p>)}
+          </div>
         </div>
-        <table className="pd-table" data-reveal>
-          <caption className="sr-only">{p.name} — technical specifications</caption>
-          <tbody>
-            {p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
-          </tbody>
-        </table>
-        {p.note && <p className="pd-specs__note" data-reveal>{p.note}</p>}
       </section>
 
-      <section className="pd-eng" data-tone="paper" aria-labelledby="eng-h">
-        <h2 id="eng-h" className="h2" data-reveal>Engineering notes</h2>
-        <ol className="pd-eng__list" data-reveal="stagger">
-          {p.engineering.map((e, i) => (
-            <li key={e.title}><span>{String(i + 1).padStart(2, '0')}</span><h3>{e.title}</h3><p>{e.body}</p></li>
-          ))}
-        </ol>
-        <p className="pd-eng__more" data-reveal>How the core, windings and tank are built: <Link href="/manufacturing">the manufacturing process</Link>. How every unit is tested: <Link href="/quality">quality &amp; testing</Link>.</p>
-      </section>
-
-      {p.accessories && (
-        <section className="pd-acc" data-tone="paper" aria-labelledby="acc-h">
-          <h2 id="acc-h" className="h2" data-reveal>Fittings &amp; accessories</h2>
-          <div className="pd-acc__cols">
-            <div data-reveal><h3 className="pd-label">Standard</h3><ul>{p.accessories.standard.map(a => <li key={a}>{a}</li>)}</ul></div>
-            <div data-reveal><h3 className="pd-label">Optional</h3><ul>{p.accessories.optional.map(a => <li key={a}>{a}</li>)}</ul></div>
+      {photos.length > 0 && (
+        <section className="sec sec--tight surface-mist" data-tone="paper" aria-label={`${p.name} photographs`}>
+          <div className="wrap" data-reveal>
+            <ViewerGrid className="stgrid stgrid--3" label={`${p.name} photographs`} sizes="(max-width: 860px) 100vw, 33vw"
+              items={photos.map(x => ({ ...x, title: x.alt }))} />
           </div>
         </section>
       )}
 
-      <section className="pd-related" data-tone="paper" aria-labelledby="rel-h">
-        <h2 id="rel-h" className="pd-label" data-reveal>Other families</h2>
-        <ul className="pd-related__list" data-reveal="stagger">
-          {related.map(r => (
-            <li key={r.slug}>
-              <Link href={`/products/${r.slug}`}>
-                <span className="pd-related__img product-cut"><Image src={r.photo.src} alt="" placeholder="blur" sizes="(max-width: 860px) 70vw, 28vw" /></span>
-                <span className="pd-related__no">{r.index}</span>
-                <span className="pd-related__name">{r.name}</span>
-                <span className="pd-related__spec">{r.headline[0][1]}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {p.model && <ProductModel name={p.name} parts={p.model.parts} photo={p.photo} />}
 
-      <section className="cta-band cta-band--blue" data-tone="dark">
-        <h2 className="cta-band__title" data-reveal>Send the rating, the ratio and the site. An engineer will reply.</h2>
-        <div className="cta-band__actions" data-reveal>
-          <Link href={`/contact?product=${p.slug}`} className="btn btn--accent btn--lg">Enquire about {p.short.toLowerCase()} transformers</Link>
+      <section className="sec" id="specifications" data-tone="paper" aria-labelledby="spec-h">
+        <div className="wrap split">
+          <div className="split__aside">
+            <p className="eyebrow" data-reveal>Technical data</p>
+            <h2 id="spec-h" className="h2" data-reveal>Specifications</h2>
+            <p className="muted" data-reveal>As published by KPRS. Final ratings are confirmed against your enquiry.</p>
+            {p.note && <p className="note" data-reveal>{p.note}</p>}
+          </div>
+          <table className="spec" data-reveal>
+            <caption className="sr-only">{p.name}: technical specifications</caption>
+            <tbody>{p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
         </div>
       </section>
+
+      <section className="sec surface-navy" data-tone="dark" aria-labelledby="eng-h">
+        <div className="wrap">
+          <p className="eyebrow" data-reveal>Engineering notes</p>
+          <h2 id="eng-h" className="h2 sr-only">Engineering notes</h2>
+          <ol className="eng" data-reveal="stagger">
+            {p.engineering.map((e, i) => (
+              <li key={e.title}><span className="index">{String(i + 1).padStart(2, '0')}</span><h3 className="h3">{e.title}</h3><p>{e.body}</p></li>
+            ))}
+          </ol>
+          <p className="eng__more" data-reveal>
+            How the core, windings and tank are built: <Link href="/manufacturing">the manufacturing process</Link>. How every unit is tested: <Link href="/standards">standards &amp; testing</Link>.
+          </p>
+        </div>
+      </section>
+
+      {p.accessories && (
+        <section className="sec" data-tone="paper" aria-labelledby="acc-h">
+          <div className="wrap">
+            <p className="eyebrow" data-reveal>Fittings</p>
+            <h2 id="acc-h" className="h2" data-reveal>Fittings &amp; accessories</h2>
+            <div className="lists2 lists2--top">
+              <div data-reveal><h3 className="h4">Standard</h3><ul className="ticks">{p.accessories.standard.map(a => <li key={a}>{a}</li>)}</ul></div>
+              <div data-reveal><h3 className="h4">Optional</h3><ul className="ticks">{p.accessories.optional.map(a => <li key={a}>{a}</li>)}</ul></div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="sec sec--tight surface-mist" data-tone="paper" aria-labelledby="rel-h">
+        <div className="wrap">
+          <p className="eyebrow" id="rel-h" data-reveal>Other families</p>
+          <ul className="related" data-reveal="stagger">
+            {related.map(r => (
+              <li key={r.slug}>
+                <Link href={`/products/${r.slug}`}>
+                  <span className="related__ph ph studio"><Image src={r.photo.src} alt="" sizes="(max-width: 860px) 80vw, 28vw" /></span>
+                  <span className="index">{r.index}</span>
+                  <span className="h3">{r.name}</span>
+                  <span className="muted">{r.headline[0][1]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand title={['Enquire about', p.name.toLowerCase()]} body="Send the rating, voltage ratio and site conditions. The design team will reply."
+        primary={{ href: `/contact?product=${p.slug}`, label: 'Request a quotation' }} secondary={{ href: '/services', label: 'Service & repair' }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageMotion />
     </main>
   );
 }

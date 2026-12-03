@@ -1,91 +1,98 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import PageMotion from '@/components/site/PageMotion';
-import { company, infrastructure, testEquipment } from '@/content/company';
-import hero from '@/assets/kprs/process-winding.jpg';
+import { infrastructure, testEquipment } from '@/content/company';
+import { media as m } from '@/content/projects';
+import { Arrow, CtaBand, Lines, PageHead, SecHead } from '@/components/site/ui';
+import ViewerGrid from '@/components/site/ViewerGrid';
 
 export const metadata: Metadata = {
-  title: 'Infrastructure & facility',
-  description:
-    'The KPRS works in Bommasandra Industrial Area, Bangalore: in-house design software, HV and LV winding machines, vacuum drying oven, EOT cranes, painting booth and a test bay with 70 kV and 170 kV HV test transformers.',
+  title: 'Infrastructure & facilities',
+  description: 'The KPRS works at Bommasandra Industrial Area, Bangalore: in-house design and engineering, winding, vacuum drying, fabrication, painting and a test bay with 70 kV and 170 kV HV test transformers.',
   alternates: { canonical: '/infrastructure' },
 };
 
 export default function InfrastructurePage() {
-  const [p1, p2, p3, p4] = infrastructure.photos;
   return (
-    <main id="content" className="pg pg-infra">
-      <section className="if-hero" data-tone="dark">
-        <div className="if-hero__img" aria-hidden="true">
-          <Image src={hero} alt="" placeholder="blur" priority fill sizes="100vw" data-parallax="6" />
-        </div>
-        <div className="if-hero__text">
-          <p className="kicker" data-reveal>Infrastructure &amp; facility</p>
-          <h1 className="if-hero__title" data-reveal="lines">
-            <span className="ln"><span>The works at</span></span>
-            <span className="ln"><span><em>Bommasandra.</em></span></span>
-          </h1>
-          <p className="if-hero__lede" data-reveal>{infrastructure.location}. Every assembly and sub-assembly is produced here.</p>
+    <main id="content" className="pg">
+      <PageHead
+        layout="wide"
+        crumbs={[{ label: 'Company', href: '/about' }, { label: 'Infrastructure & facilities' }]}
+        eyebrow={infrastructure.location}
+        title={['Every assembly,', 'made in-house']}
+        lede="Our manufacturing unit at Bommasandra Industrial Area holds the whole job: design, winding, core and coil assembly, drying, tanking, testing and finishing."
+        photo={{ src: m.shopFloorAerial, alt: 'The KPRS shop floor from above, with winding machines and assembly bays' }}
+      />
+
+      <section className="sec" data-tone="paper">
+        <div className="wrap">
+          <SecHead eyebrow="Manufacturing capabilities" title={['Design is', 'our strength']} />
+          <div className="two-col" data-reveal="stagger">
+            <div>
+              <h3 className="h3">In-house design &amp; engineering</h3>
+              <p>{infrastructure.design}</p>
+            </div>
+            <div>
+              <h3 className="h3">Production</h3>
+              <p>{infrastructure.production}</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="if-split" data-tone="paper">
-        <article data-reveal>
-          <h2 className="if-label"><span>01</span>Design &amp; engineering</h2>
-          <p>{infrastructure.design}</p>
-        </article>
-        <article data-reveal>
-          <h2 className="if-label"><span>02</span>Production</h2>
-          <p>{infrastructure.production}</p>
-        </article>
-      </section>
-
-      <section className="if-mosaic" data-tone="paper" aria-label="The works">
-        {[p1, p2, p3, p4].map((ph, i) => (
-          <figure key={i} className={`if-mosaic__f if-mosaic__f--${i + 1}`} data-reveal="image">
-            <Image src={ph.src} alt={ph.alt} placeholder="blur" sizes="(max-width: 860px) 92vw, 50vw" />
-            <figcaption>{ph.alt}</figcaption>
-          </figure>
-        ))}
-      </section>
-
-      <section className="if-inv" data-tone="dark" aria-labelledby="inv-h">
-        <div className="if-inv__head">
-          <h2 id="inv-h" className="h2" data-reveal>Plant &amp; machinery</h2>
-          <p data-reveal>{infrastructure.machinery.length} lines of plant, from the cranes that lift the active part to the booth that finishes the tank.</p>
-        </div>
-        <ol className="if-inv__list" data-reveal="stagger">
-          {infrastructure.machinery.map((m, i) => (
-            <li key={m}><span>{String(i + 1).padStart(2, '0')}</span>{m}</li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="if-test" data-tone="paper" aria-labelledby="test-h">
-        <h2 id="test-h" className="h2" data-reveal>Test &amp; measuring equipment</h2>
-        <ul className="if-test__list" data-reveal="stagger">
-          {testEquipment.slice(0, 6).map(t => (
-            <li key={t.name}><strong>{t.name}</strong>{t.detail && <span>{t.detail}</span>}</li>
-          ))}
-        </ul>
-        <p className="if-test__more" data-reveal><Link href="/quality" className="link-arrow">Full list and test standards <span aria-hidden="true">→</span></Link></p>
-      </section>
-
-      <section className="if-visit" data-tone="paper" aria-labelledby="visit-h">
-        <div data-reveal>
-          <h2 id="visit-h" className="h2">Visit the works</h2>
-          <p>Customers visit for inspection, vendor development and audits.</p>
-        </div>
-        <address data-reveal>
-          {company.address.street}<br />{company.address.locality}, {company.address.city}<br />{company.address.region}, {company.address.country}
-        </address>
-        <div className="if-visit__actions" data-reveal>
-          <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn--blue">Open in Maps</a>
-          <Link href="/contact" className="link-arrow">Arrange a visit <span aria-hidden="true">→</span></Link>
+      <section className="sec surface-mist" data-tone="paper" aria-labelledby="fac-h">
+        <div className="wrap">
+          <header className="sechead">
+            <div className="sechead__main">
+              <p className="eyebrow" data-reveal>In-house facilities</p>
+              <h2 className="h2" id="fac-h" data-reveal="lines"><Lines lines={['On the', 'shop floor']} /></h2>
+            </div>
+            <p className="muted sechead__intro" data-reveal>Photographs from the KPRS works. Select any to view it larger.</p>
+          </header>
+          <div data-reveal>
+            <ViewerGrid className="facgrid" label="Facility photographs" sizes="(max-width: 860px) 50vw, 33vw"
+              items={[
+                ...infrastructure.photos.map(p => ({ ...p, title: p.alt })),
+                { src: m.ovenCca, alt: 'Core coil assembly inside the vacuum drying oven', title: 'Vacuum drying oven' },
+                { src: m.ccaHv, alt: 'Core coil assembly on the assembly floor', title: 'Core coil assembly' },
+                { src: m.coilLift, alt: 'Windings lowered onto the core with the overhead crane', title: 'EOT crane at work' },
+                { src: m.worksAerial, alt: 'KPRS works building, Bommasandra, from above', title: 'The works, Bommasandra' },
+                { src: m.shopFloorClean, alt: 'Dust-free shop floor', title: 'Dust-free shop floor' },
+                { src: m.coreLiftingStructure, alt: 'Core lifting structure, for cores up to 30 MVA', title: 'Core lifting structure' },
+              ]} />
+          </div>
         </div>
       </section>
-      <PageMotion />
+
+      <section className="sec" data-tone="paper">
+        <div className="wrap lists2">
+          <div>
+            <p className="eyebrow" data-reveal>Plant &amp; machinery</p>
+            <h2 className="h3 lists2__h" data-reveal>{infrastructure.machinery.length} items of plant</h2>
+            <ol className="machinery machinery--one" data-reveal="stagger">
+              {infrastructure.machinery.map((x, i) => <li key={x}><span className="index">{String(i + 1).padStart(2, '0')}</span>{x}</li>)}
+            </ol>
+          </div>
+          <div>
+            <p className="eyebrow" data-reveal>Test &amp; measuring equipment</p>
+            <h2 className="h3 lists2__h" data-reveal>The test bay</h2>
+            <ol className="machinery machinery--one" data-reveal="stagger">
+              {testEquipment.map((x, i) => (
+                <li key={x.name}><span className="index">{String(i + 1).padStart(2, '0')}</span><span>{x.name}{x.detail && <span className="muted"> · {x.detail}</span>}</span></li>
+              ))}
+            </ol>
+            <Link href="/manufacturing/testing-and-inspection" className="link-arrow" data-reveal>Testing &amp; inspection <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bleed-pair bleed-pair--rev" data-tone="paper" aria-label="Facility photographs">
+        <figure className="ph" data-reveal="image"><Image src={m.ovenDoor} alt="Vacuum drying oven door" placeholder="blur" sizes="(max-width: 860px) 100vw, 42vw" /></figure>
+        <figure className="ph" data-reveal="image"><Image src={m.coilStore} alt="Tap-changer racks and a finished winding" placeholder="blur" sizes="(max-width: 860px) 100vw, 58vw" /></figure>
+      </section>
+
+      <CtaBand title={['Visit the works']} body="Customers visit for inspection, vendor development and audits. Arrange a visit with the sales team."
+        primary={{ href: '/contact', label: 'Arrange a visit' }} secondary={{ href: '/manufacturing', label: 'Manufacturing process' }} />
     </main>
   );
 }

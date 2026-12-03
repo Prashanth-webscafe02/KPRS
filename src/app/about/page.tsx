@@ -1,85 +1,88 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import PageMotion from '@/components/site/PageMotion';
-import { about, company } from '@/content/company';
+import { about, company, qualityPolicy } from '@/content/company';
+import { media as m, YEARS } from '@/content/projects';
+import { Arrow, CtaBand, PageHead, SecHead, Words } from '@/components/site/ui';
 
 export const metadata: Metadata = {
-  title: 'About KPRS',
-  description:
-    'Kiran Power Rectification Services, Bangalore: transformer manufacturer and service company since 1992. BIS licensed, ISO 9001 certified, registered with MSME and SSI.',
+  title: 'About the company',
+  description: `Kiran Power Rectification Services (KPRS), Bangalore: established in 1992, ${YEARS} years of designing and manufacturing power and distribution transformers.`,
   alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {
   return (
-    <main id="content" className="pg pg-about">
-      <section className="ab-hero" data-tone="paper">
-        <p className="kicker" data-reveal>About KPRS</p>
-        <h1 className="ab-hero__title" data-reveal="lines">
-          <span className="ln"><span>Transformers,</span></span>
-          <span className="ln"><span>made in Bangalore</span></span>
-          <span className="ln"><span><em>since {company.established}.</em></span></span>
-        </h1>
-        <div className="ab-hero__grid">
-          <dl className="ab-facts" data-reveal="stagger">
-            <div><dt>Company</dt><dd>{company.name}</dd></div>
-            <div><dt>Established</dt><dd>{company.established}</dd></div>
-            <div><dt>Works</dt><dd>Bommasandra, Bangalore</dd></div>
-            <div><dt>Market</dt><dd>Southern India, under the KPRS brand</dd></div>
-          </dl>
-          <p className="ab-hero__intro" data-reveal>{about.intro}</p>
+    <main id="content" className="pg">
+      <PageHead
+        crumbs={[{ label: 'About company' }]}
+        eyebrow={`Established ${company.established} · Bangalore`}
+        title={['A transformer', 'company, since 1992']}
+        lede={about.intro}
+        photo={{ src: m.building, alt: 'The KPRS works, Kiran Power Rectification Services Pvt. Ltd., Bommasandra' }}
+      />
+
+      <section className="sec" data-tone="paper">
+        <div className="wrap split">
+          <div className="split__aside">
+            <p className="eyebrow" data-reveal>Our story</p>
+            <p className="split__big" data-reveal><span data-count={YEARS}>{YEARS}</span><span>years</span></p>
+          </div>
+          <div className="prose prose--lg" data-reveal="stagger">
+            {about.paragraphs.map(p => <p key={p}>{p}</p>)}
+            <p>{about.outlook}</p>
+          </div>
         </div>
       </section>
 
-      <section className="ab-photo" data-tone="paper">
-        <figure className="ab-photo__fig" data-reveal="image">
-          <Image src={about.photo.src} alt={about.photo.alt} placeholder="blur" sizes="(max-width: 860px) 100vw, 58vw" />
-        </figure>
-        <div className="ab-photo__text" data-reveal="stagger">
-          {about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+      <section className="bleed-pair" data-tone="paper" aria-label="The shop floor">
+        <figure className="ph" data-reveal="image"><Image src={m.coilLift} alt="KPRS technicians lowering a winding onto the core" placeholder="blur" sizes="(max-width: 860px) 100vw, 58vw" /></figure>
+        <figure className="ph" data-reveal="image"><Image src={m.coilTeam} alt="Windings being assembled on the core in the KPRS works" placeholder="blur" sizes="(max-width: 860px) 100vw, 42vw" /></figure>
+      </section>
+
+      <section className="sec" data-tone="paper">
+        <div className="wrap split">
+          <div className="split__aside">
+            <p className="eyebrow" data-reveal>Leadership</p>
+          </div>
+          <div>
+            <p className="statement" data-reveal="words"><Words text={about.promoter} /></p>
+          </div>
         </div>
       </section>
 
-      <section className="ab-promoter" data-tone="dark">
-        <p className="kicker" data-reveal>Leadership</p>
-        <blockquote className="ab-promoter__quote" data-reveal>
-          <p>{about.promoter}</p>
-        </blockquote>
-        <p className="ab-promoter__outlook" data-reveal>{about.outlook}</p>
-      </section>
-
-      <section className="ab-principles" data-tone="paper">
-        <div className="ab-principles__head">
-          <p className="kicker" data-reveal>How we work</p>
-          <h2 className="h2" data-reveal>Principles the works runs on</h2>
-          <p className="ab-principles__vision" data-reveal><span>Vision</span>{about.vision}</p>
-        </div>
-        <ol className="ab-principles__list">
-          {about.principles.map((p, i) => (
-            <li key={i} data-reveal><span className="ab-principles__no">0{i + 1}</span><p>{p}</p></li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="ab-reg" data-tone="paper">
-        <h2 className="sr-only">Registrations and certifications</h2>
-        <ul className="ab-reg__list" data-reveal="stagger">
-          {about.registrations.map(r => <li key={r.k}><strong>{r.k}</strong><span>{r.v}</span></li>)}
-        </ul>
-        <p className="ab-reg__more" data-reveal>
-          Approvals, standards and test facilities are set out on <Link href="/quality">Quality &amp; testing</Link>.
-        </p>
-      </section>
-
-      <section className="cta-band" data-tone="dark">
-        <h2 className="cta-band__title" data-reveal>See how a KPRS transformer is made.</h2>
-        <div className="cta-band__actions" data-reveal>
-          <Link href="/manufacturing" className="btn btn--accent btn--lg">The manufacturing process</Link>
-          <Link href="/contact" className="btn btn--ghost btn--lg">Talk to an engineer</Link>
+      <section className="sec surface-navy" data-tone="dark">
+        <div className="wrap">
+          <SecHead eyebrow="Vision & principles" title={['Value for money,', 'and power that', 'stays on']} intro={about.vision} />
+          <ol className="numlist numlist--dark" data-reveal="stagger">
+            {about.principles.map((p, i) => <li key={p}><span className="index">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}
+          </ol>
         </div>
       </section>
-      <PageMotion />
+
+      <section className="sec surface-mist" data-tone="paper">
+        <div className="wrap">
+          <SecHead eyebrow="Quality policy" title={['Quality as', 'a habit']}
+            action={<Link href="/standards" className="link-arrow">Standards &amp; guidelines <Arrow /></Link>} />
+          <ol className="numlist" data-reveal="stagger">
+            {qualityPolicy.map((p, i) => <li key={p}><span className="index">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec" data-tone="paper">
+        <div className="wrap">
+          <SecHead eyebrow="Registrations" title={['Licensed, certified', 'and registered']}
+            action={<Link href="/certifications" className="link-arrow">View the certificates <Arrow /></Link>} />
+          <ul className="regs" data-reveal="stagger">
+            {about.registrations.map(r => <li key={r.k}><strong>{r.k}</strong><span>{r.v}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand title={['See how a KPRS', 'transformer is built']} body="Eight stages, from core assembly to dispatch, all in-house at Bommasandra."
+        primary={{ href: '/manufacturing', label: 'Manufacturing process' }} secondary={{ href: '/contact', label: 'Contact us' }} />
     </main>
   );
 }
+

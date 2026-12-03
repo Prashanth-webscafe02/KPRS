@@ -1,85 +1,81 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import PageMotion from '@/components/site/PageMotion';
 import { products, services, special } from '@/content/company';
+import { media as m } from '@/content/projects';
+import { Arrow, CtaBand, Lines, PageHead } from '@/components/site/ui';
 
 export const metadata: Metadata = {
   title: 'Products',
-  description:
-    'KPRS power transformers (5–50 MVA, to 132 kV class), distribution transformers, class F/H dry-type transformers and furnace-duty transformers, plus service, repair and AMC.',
+  description: 'KPRS transformers: power transformers 5–50 MVA up to 132 kV, furnace duty 63–2 500 kVA, dry type 63–2 000 kVA class F/H, and BIS-licensed, star-rated distribution transformers.',
   alternates: { canonical: '/products' },
 };
 
 export default function ProductsPage() {
   return (
-    <main id="content" className="pg pg-products">
-      <section className="pr-hero" data-tone="graphite">
-        <div className="pr-hero__head">
-          <p className="kicker" data-reveal>Products</p>
-          <h1 className="pr-hero__title" data-reveal="lines">
-            <span className="ln"><span>Every family,</span></span>
-            <span className="ln"><span><em>one set of hands.</em></span></span>
-          </h1>
-          <p className="pr-hero__lede" data-reveal>Every KPRS transformer is designed, wound, assembled and routine-tested at the Bommasandra works.</p>
-        </div>
+    <main id="content" className="pg">
+      <PageHead
+        layout="text"
+        crumbs={[{ label: 'Products' }]}
+        eyebrow="Product portfolio"
+        title={['Four transformer', 'families']}
+        lede="KPRS manufactures transformers of the 11, 33 and 132 kV classes. Products for other applications, such as furnace, isolation and motor starting, are manufactured to customer specification."
+      />
 
-        {/* the index: a ruled list on desktop, a swipeable row of chips on phones */}
-        <nav className="pr-index" aria-label="Product families">
-          <ol data-reveal="stagger">
-            {products.map(p => (
-              <li key={p.slug}>
-                <a href={`#${p.slug}`}>
-                  <span className="pr-index__no">{p.index}</span>
-                  <span className="pr-index__name">{p.name}</span>
-                  <span className="pr-index__spec">{p.headline[0][1]}</span>
-                  <span className="pr-index__arrow" aria-hidden="true">↓</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </section>
-
-      {products.map((p, i) => (
-        <section key={p.slug} id={p.slug} className={`pr-exhibit${i % 2 ? ' pr-exhibit--flip' : ''}`} data-tone="paper" aria-labelledby={`${p.slug}-h`}>
-          <figure className="pr-exhibit__photo product-cut" data-reveal="image">
-            <Image src={p.photo.src} alt={p.photo.alt} placeholder="blur" sizes="(max-width: 860px) 100vw, 50vw" />
-          </figure>
-          <div className="pr-exhibit__body">
-            <h2 id={`${p.slug}-h`} className="pr-exhibit__name" data-reveal>{p.name}</h2>
-            <p className="pr-exhibit__lede" data-reveal>{p.lede}</p>
-            <dl className="pr-exhibit__figs" data-reveal="stagger">
-              {p.headline.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-            <p className="pr-exhibit__apps" data-reveal><span>For</span> {p.applications.join(' · ')}</p>
-            <div className="pr-exhibit__actions" data-reveal>
-              <Link href={`/products/${p.slug}`} className="btn btn--blue">Specifications<span className="sr-only"> — {p.name}</span></Link>
-              <Link href={`/contact?product=${p.slug}`} className="link-arrow">Enquire <span aria-hidden="true">→</span></Link>
+      <ol className="plist">
+        {products.map((p, i) => (
+          <li key={p.slug} id={p.slug} className={`pitem ${i % 2 ? 'pitem--flip surface-mist' : ''}`} data-tone="paper">
+            <div className="wrap pitem__grid">
+              <Link href={`/products/${p.slug}`} className="pitem__media" tabIndex={-1} aria-hidden="true">
+                <figure className="ph studio pitem__ph" data-reveal="image">
+                  <Image src={p.photo.src} alt="" sizes="(max-width: 860px) 90vw, 46vw" />
+                </figure>
+              </Link>
+              <div className="pitem__text">
+                <p className="eyebrow" data-reveal>{p.index} / 0{products.length}</p>
+                <h2 className="h2" data-reveal="lines"><Lines lines={[<Link key="n" href={`/products/${p.slug}`}>{p.name}</Link>]} /></h2>
+                <p className="lede" data-reveal>{p.lede}</p>
+                <dl className="kv" data-reveal="stagger">
+                  {p.headline.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+                <div className="actions" data-reveal>
+                  <Link href={`/products/${p.slug}`} className="btn">Specifications <Arrow /></Link>
+                  <Link href={`/contact?product=${p.slug}`} className="link-arrow">Enquire <Arrow /></Link>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </li>
+        ))}
+      </ol>
 
-      <section className="pr-special" id="special" data-tone="dark">
-        <p className="kicker" data-reveal>Built to specification</p>
-        <p className="pr-special__text" data-reveal>{special}</p>
-        <Link href="/contact?product=special" className="btn btn--accent btn--lg" data-reveal>Describe the duty</Link>
-      </section>
-
-      <section className="pr-services" id="services" data-tone="paper" aria-labelledby="services-h">
-        <div className="pr-services__head">
-          <p className="kicker" data-reveal>After delivery</p>
-          <h2 id="services-h" className="h2" data-reveal>Service, repair and maintenance</h2>
-          <p data-reveal>{services.intro}</p>
+      <section className="sec surface-navy special" id="special" data-tone="dark">
+        <figure className="special__bg ph" aria-hidden="true"><Image src={m.ccaOltc} alt="" sizes="100vw" placeholder="blur" /></figure>
+        <div className="wrap special__in">
+          <p className="eyebrow" data-reveal>Special applications</p>
+          <h2 className="h2" data-reveal="lines"><Lines lines={['Isolation, motor', 'starting and more']} /></h2>
+          <p className="lede" data-reveal>{special}</p>
+          <Link href="/contact?product=special" className="btn btn--light" data-reveal>Describe the duty <Arrow /></Link>
         </div>
-        <ul className="pr-services__list" data-reveal="stagger">
-          {services.items.map((s, i) => (
-            <li key={s.title}><span className="pr-services__no">S{i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
-          ))}
-        </ul>
       </section>
-      <PageMotion />
+
+      <section className="sec" id="services" data-tone="paper">
+        <div className="wrap split">
+          <div className="split__aside">
+            <p className="eyebrow" data-reveal>After sales</p>
+            <h2 className="h2" data-reveal="lines"><Lines lines={['Service, repair', 'and maintenance']} /></h2>
+          </div>
+          <div>
+            <p className="lede" data-reveal>{services.intro}</p>
+            <ul className="kv kv--list" data-reveal="stagger">
+              {services.items.map(s => <li key={s.title}><strong>{s.title}</strong><span>{s.body}</span></li>)}
+            </ul>
+            <Link href="/services" className="link-arrow" data-reveal>Services <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand title={['Send the rating,', 'the ratio and', 'the site']} body="The design team replies with a proposal built around your duty."
+        primary={{ href: '/contact', label: 'Send an enquiry' }} secondary={{ href: '/manufacturing', label: 'How we build' }} />
     </main>
   );
 }
